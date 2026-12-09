@@ -134,4 +134,4 @@ Full project documentation is in [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file.
 
 ## Author
-Your Name (add your name and email here)
+Rishika Poddar
