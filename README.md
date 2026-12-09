@@ -115,7 +115,7 @@ Password for all accounts: `Password@123`
 4. As Procurement, record a goods receipt (full or partial) against the purchase order.
 5. Sign in as **Administrator** or **Finance** and open Reports or Budget Variance, then export to PDF or Excel.
 
-## AI Assistant (optional)
+## AI Assistant 
 The chat widget calls `POST /api/assistant/chat`. To enable it:
 1. Create a free API key in Google AI Studio.
 2. Set the environment variable `GEMINI_API_KEY` before starting the backend.
