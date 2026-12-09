@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  /* Central brand heading colour: existing text-slate-900 utilities now resolve
+     to the Procura navy instead of the stock slate. */
+  --color-slate-900: #0f2a3d;
+
+  /* App shell palette. Sidebar/brand greens and the neutral borders reuse the
+     stock slate/emerald scales (#F1F5F9, #E2E8F0, #047857, #059669, #ECFDF5),
+     so only the two colours outside those scales live here. */
+  --color-page: #f6f9f7; /* main content background */
+  --color-thead: #f1f5f4; /* table header row background */
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F6F9F7;
+    color: #334155;
+    font-family: ui-sans-serif, system-ui, 'Segoe UI', Roboto, Helvetica, Arial,
+      sans-serif;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes procura-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes procura-assistant-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes procura-assistant-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes procura-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  .skeleton {
+    border-radius: 6px;
+    background-color: #e2e8f0;
+    background-image: linear-gradient(90deg, #e2e8f0 0%, #f1f5f4 50%, #e2e8f0 100%);
+    background-size: 200% 100%;
+    animation: procura-shimmer 1.4s ease-in-out infinite;
+  }
+
+  .toast-enter {
+    animation: procura-toast-in 150ms ease-out;
+  }
+
+  .assistant-panel-enter {
+    animation: procura-assistant-in 150ms ease-out;
+  }
+
+  .assistant-dot {
+    animation: procura-assistant-dot 1.2s ease-in-out infinite;
+  }
+
+  .assistant-dot:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .assistant-dot:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background-image: none;
+  }
+
+  .toast-enter {
+    animation: none;
+  }
+
+  .assistant-panel-enter {
+    animation: none;
+  }
+
+  .assistant-dot {
+    animation: none;
+    opacity: 0.6;
+  }
+}
